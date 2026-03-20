@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Campaign Planning - Home</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/webjars/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<header class="hero-section py-5">
+    <div class="container px-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-warning text-dark mb-3">Spring Boot 3.5.9 • Bootstrap 5 Dark • MySQL • REST + UI</span>
+                <h1 class="display-5 fw-bold">AI-Driven Campaign Planning Workbench</h1>
+                <p class="lead text-secondary-emphasis">A reference application for partner-led campaign creation using governed McDonald’s demand data products, scenario modeling, versioned campaign updates, CSV ingestion, and downstream handoff to SpecRight, iValueA, and ERP.</p>
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+                    <a href="/workbench" class="btn btn-warning btn-lg text-dark fw-semibold">Open Workbench</a>
+                    <a href="/api/campaigns/dashboard/metrics" class="btn btn-outline-light btn-lg">View Metrics API</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="text-warning">Step-by-step app flow</h5>
+                    <ol class="ps-3 line-height-lg">
+                        <li>Receive governed demand forecasts through Pattern 1 APIs or CSV file drops.</li>
+                        <li>Create and version campaigns with launch quarter, budget, cost target, and risk posture.</li>
+                        <li>Run what-if modeling with interactive sliders to simulate volume, budget, and timing changes.</li>
+                        <li>Review stunning tabular data grids for campaigns, forecasts, and upload audit trails.</li>
+                        <li>Push approved outputs to downstream specification, sourcing, and ERP execution layers.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="container px-4 py-4">
+    <div class="row g-4 mb-4">
+        <div class="col-md-3"><div class="metric-card"><div class="metric-label">Campaigns</div><div class="metric-value" th:text="${metrics.totalCampaigns}">0</div></div></div>
+        <div class="col-md-3"><div class="metric-card"><div class="metric-label">Approved</div><div class="metric-value" th:text="${metrics.approvedCampaigns}">0</div></div></div>
+        <div class="col-md-3"><div class="metric-card"><div class="metric-label">Forecast Rows</div><div class="metric-value" th:text="${metrics.forecastRows}">0</div></div></div>
+        <div class="col-md-3"><div class="metric-card"><div class="metric-label">Uploads</div><div class="metric-value" th:text="${metrics.uploads}">0</div></div></div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card bg-dark-subtle border-secondary h-100 shadow-lg">
+                <div class="card-header text-warning fw-semibold">Placeholder Flow Diagram 1</div>
+                <div class="card-body text-center">
+                    <img src="/images/campaign-users-sequence.png" class="img-fluid rounded-4 shadow" alt="Campaign user sequence diagram placeholder">
+                    <p class="mt-3 text-secondary">8K sequence illustration: Campaign users, SpecRight, iValueA, ERP, restaurant delivery, and feedback loop.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card bg-dark-subtle border-secondary h-100 shadow-lg">
+                <div class="card-header text-warning fw-semibold">Placeholder Flow Diagram 2</div>
+                <div class="card-body text-center">
+                    <img src="/images/ai-campaign-architecture.png" class="img-fluid rounded-4 shadow" alt="AI campaign architecture placeholder">
+                    <p class="mt-3 text-secondary">8K architecture illustration: data products, AI planning agents, campaign strategy agent, dashboard, and automated integration.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card bg-dark-subtle border-secondary shadow-lg mt-4">
+        <div class="card-body">
+            <h3 class="text-warning">Reference capability map</h3>
+            <div class="row g-3 mt-2">
+                <div class="col-md-4"><div class="capability-box"><i class="fa-solid fa-cloud-arrow-up me-2 text-warning"></i>Governed demand data product ingestion</div></div>
+                <div class="col-md-4"><div class="capability-box"><i class="fa-solid fa-sliders me-2 text-warning"></i>Interactive what-if planning widgets</div></div>
+                <div class="col-md-4"><div class="capability-box"><i class="fa-solid fa-code-branch me-2 text-warning"></i>Versioned campaign saves with optimistic locking</div></div>
+                <div class="col-md-4"><div class="capability-box"><i class="fa-solid fa-table me-2 text-warning"></i>Dark themed tabular data workbench</div></div>
+                <div class="col-md-4"><div class="capability-box"><i class="fa-solid fa-file-csv me-2 text-warning"></i>CSV upload and backend processing</div></div>
+                <div class="col-md-4"><div class="capability-box"><i class="fa-solid fa-diagram-project me-2 text-warning"></i>SpecRight → iValueA → ERP handoff model</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

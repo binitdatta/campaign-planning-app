@@ -1,0 +1,4 @@
+region_code,store_cluster,campaign_family,week_start_date,forecast_units,actual_units,confidence_low,confidence_high,model_version,source_system
+US-CA-SFO,California Bay Area,Disney,2027-01-11,770000,,700000,850000,azure-ml-v5.3,MCD-API
+US-CA-LAX,California Los Angeles,Disney,2027-01-11,958000,,880000,1040000,azure-ml-v5.3,MCD-API
+US-CA-SAN,California San Diego,Disney,2027-01-11,465000,,420000,510000,azure-ml-v5.3,MCD-API
